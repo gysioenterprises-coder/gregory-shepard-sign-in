@@ -1,0 +1,266 @@
+<!-- ============================================================
+     GYSIO — WORK WITH GYSIO (ENTRY PAGE)
+     Just the industry entry points + footer. Each tile links to
+     its own full landing page (startups.html, entertainment.html,
+     small-business.html, nonprofit.html, film-industry.html).
+     Paste this entire file into a Squarespace CODE BLOCK on a
+     blank page. Fully self-contained: styles + markup + script.
+     See README.md in this folder for full drop-in instructions.
+     ============================================================ -->
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  #gysio-root, #gysio-root *{ box-sizing:border-box; }
+  #gysio-root{
+    --gysio-black:#14120F;
+    --gysio-ink:#211D17;
+    --gysio-bronze:#a48555;
+    --gysio-gold:#d1ad6f;
+    --gysio-gold-light:#f3d18c;
+    --gysio-cream:#FBF6EC;
+    --gysio-white:#FFFFFF;
+    --gysio-line:#E6DCC6;
+    --gysio-gradient:linear-gradient(135deg,#a48555 0%,#d1ad6f 50%,#f3d18c 100%);
+    --gysio-gradient-soft:linear-gradient(135deg,rgba(164,133,85,.10) 0%,rgba(243,209,140,.20) 100%);
+    --gysio-shadow:0 20px 60px -25px rgba(20,18,15,.35);
+    --gysio-radius:22px;
+    font-family:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    color:var(--gysio-ink);
+    background:var(--gysio-white);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  #gysio-root h1,#gysio-root h2,#gysio-root h3,#gysio-root h4{
+    font-weight:600; letter-spacing:-.01em; margin:0; color:var(--gysio-black);
+  }
+  #gysio-root p{ margin:0; }
+  #gysio-root a{ color:inherit; text-decoration:none; }
+  #gysio-root .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  #gysio-root .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--gysio-bronze); margin-bottom:14px;
+  }
+  #gysio-root .eyebrow::before{ content:""; width:22px; height:2px; background:var(--gysio-gradient); border-radius:2px; }
+  #gysio-root h1.h1{ font-size:clamp(32px,4.6vw,50px); line-height:1.1; letter-spacing:-.02em; }
+  #gysio-root .lede{ font-size:18px; color:#4b453a; max-width:640px; line-height:1.65; margin:0 auto; }
+
+  /* ---------- Buttons ---------- */
+  #gysio-root .btn{
+    display:inline-flex; align-items:center; gap:10px; justify-content:center;
+    padding:16px 30px; border-radius:999px; font-weight:600; font-size:15.5px;
+    border:1.5px solid transparent; cursor:pointer; transition:all .2s ease; white-space:nowrap;
+  }
+  #gysio-root .btn-primary{ background:var(--gysio-black); color:var(--gysio-gold-light); }
+  #gysio-root .btn-primary:hover{ background:var(--gysio-ink); transform:translateY(-2px); box-shadow:var(--gysio-shadow); }
+  #gysio-root .btn-gold{ background:var(--gysio-gradient); color:var(--gysio-black); }
+  #gysio-root .btn-gold:hover{ transform:translateY(-2px); box-shadow:var(--gysio-shadow); }
+
+  /* ---------- Header ---------- */
+  #gysio-root .site-header{
+    position:sticky; top:0; z-index:100; background:rgba(255,255,255,.9);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--gysio-line);
+  }
+  #gysio-root .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; }
+  #gysio-root .logo-lockup{ display:flex; align-items:center; gap:10px; }
+  #gysio-root .logo-img{ height:34px; width:auto; display:block; }
+  #gysio-root .logo-chip{ display:inline-flex; padding:10px 16px; background:var(--gysio-cream); border-radius:10px; margin-bottom:14px; }
+  #gysio-root .logo-chip .logo-img{ height:30px; }
+  #gysio-root .nav-cta{ display:flex; align-items:center; gap:18px; }
+
+  /* ---------- Intro + Bento industry grid ---------- */
+  #gysio-root .intro{ padding:64px 0 40px; text-align:center; }
+  #gysio-root .intro .lede{ margin-top:16px; }
+  #gysio-root .industries-section{ padding:0 0 96px; }
+  #gysio-root .bento{ display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:220px; gap:20px; }
+  #gysio-root .bento-card{
+    position:relative; border-radius:var(--gysio-radius); padding:28px; overflow:hidden;
+    background:var(--gysio-cream); border:1px solid var(--gysio-line); display:flex; flex-direction:column;
+    justify-content:flex-end; transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  #gysio-root .bento-card:hover{ border-color:var(--gysio-gold); box-shadow:var(--gysio-shadow); }
+  #gysio-root .bento-card .bc-icon{
+    position:absolute; top:24px; left:24px; width:44px; height:44px; border-radius:12px;
+    background:var(--gysio-white); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px -8px rgba(20,18,15,.25);
+  }
+  #gysio-root .bento-card .bc-icon svg{ width:22px; height:22px; color:var(--gysio-bronze); stroke:var(--gysio-bronze); }
+  #gysio-root .bento-card h3{ font-size:20px; margin-bottom:6px; }
+  #gysio-root .bento-card p{ font-size:14px; color:#5c5546; line-height:1.5; }
+  #gysio-root .bento-card .bc-arrow{
+    position:absolute; top:24px; right:24px; width:36px; height:36px; border-radius:50%;
+    border:1.5px solid var(--gysio-line); display:flex; align-items:center; justify-content:center;
+    transition:all .2s ease; pointer-events:none;
+  }
+  #gysio-root .bento-card:hover .bc-arrow{ background:var(--gysio-black); border-color:var(--gysio-black); }
+  #gysio-root .bento-card:hover .bc-arrow svg{ stroke:var(--gysio-gold-light); }
+  #gysio-root .bento-card .bc-arrow svg{ width:16px; height:16px; stroke:var(--gysio-black); }
+  #gysio-root .bento-card--featured{
+    grid-column:span 2; grid-row:span 2; background:var(--gysio-black); border-color:var(--gysio-black);
+  }
+  #gysio-root .bento-card--featured .bc-icon{ background:rgba(255,255,255,.08); }
+  #gysio-root .bento-card--featured .bc-icon svg{ color:var(--gysio-gold-light); stroke:var(--gysio-gold-light); }
+  #gysio-root .bento-card--featured h3, #gysio-root .bento-card--featured p{ color:var(--gysio-white); }
+  #gysio-root .bento-card--featured p{ color:#cfc7b6; }
+  #gysio-root .bento-card--featured .bc-arrow{ border-color:rgba(255,255,255,.25); }
+  #gysio-root .bento-card--featured .bc-arrow svg{ stroke:var(--gysio-white); }
+  #gysio-root .bento-card--featured .bc-badge{
+    position:absolute; top:24px; right:24px; background:var(--gysio-gradient); color:var(--gysio-black);
+    font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    padding:7px 12px; border-radius:999px; pointer-events:none;
+  }
+
+  /* ---------- Footer ---------- */
+  #gysio-root .site-footer{ background:var(--gysio-black); color:#cfc7b6; padding:60px 0 30px; }
+  #gysio-root .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.1); }
+  #gysio-root .footer-grid h5{ color:var(--gysio-white); font-size:13px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:16px; font-weight:600; }
+  #gysio-root .footer-links{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px; }
+  #gysio-root .footer-links a{ font-size:14px; color:#cfc7b6; }
+  #gysio-root .footer-links a:hover{ color:var(--gysio-gold-light); }
+  #gysio-root .footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:13px; color:#8c8270; flex-wrap:wrap; gap:12px; }
+  #gysio-root .footer-bottom a{ color:#8c8270; }
+  #gysio-root .footer-bottom a:hover{ color:var(--gysio-gold-light); }
+  #gysio-root .footer-contact{ font-size:13.5px; color:#cfc7b6; line-height:1.75; margin-top:2px; }
+  #gysio-root .footer-contact a{ color:#cfc7b6; }
+  #gysio-root .footer-contact a:hover{ color:var(--gysio-gold-light); }
+  #gysio-root .credential-line{ font-size:12.5px; color:#a49b88; margin-top:16px; max-width:320px; line-height:1.55; }
+  #gysio-root .footer-badge{ display:inline-flex; align-items:center; margin-top:14px; }
+  #gysio-root .footer-badge img{ display:block; height:42px; width:auto; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    #gysio-root .bento{ grid-template-columns:repeat(2,1fr); grid-auto-rows:190px; }
+    #gysio-root .bento-card--featured{ grid-column:span 2; grid-row:span 1; min-height:230px; }
+    #gysio-root .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:640px){
+    #gysio-root .bento{ grid-template-columns:1fr; }
+    #gysio-root .bento-card--featured{ grid-column:span 1; }
+    #gysio-root .footer-grid{ grid-template-columns:1fr 1fr; gap:28px; }
+    #gysio-root .intro{ padding:44px 0 32px; }
+    #gysio-root .industries-section{ padding-bottom:64px; }
+  }
+</style>
+
+<div id="gysio-root">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <nav class="wrap nav">
+      <a href="#top" class="logo-lockup">
+        <img src="assets/gysio-logo-gold.svg" alt="GYSIO Business &amp; Bookkeeping" class="logo-img">
+      </a>
+      <div class="nav-cta">
+        <a href="https://www.getyostuffinorder.org/gysio-client-application" target="_blank" rel="noopener" class="btn btn-primary">Apply Now</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== INTRO ===================== -->
+  <section class="intro" id="top">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center;">Work With GYSIO</div>
+      <h1 class="h1">Find the Path Built For You</h1>
+      <p class="lede">Every industry runs on different rules, rhythms, and income patterns. Pick yours below to see exactly how GYSIO supports businesses like yours.</p>
+    </div>
+  </section>
+
+  <!-- ===================== INDUSTRY ENTRY TILES ===================== -->
+  <section class="industries-section" id="industries">
+    <div class="wrap">
+      <div class="bento">
+        <!-- Creatives & Entertainers — GYSIO's niche specialty, featured tile -->
+        <a href="entertainment.html" class="bento-card bento-card--featured">
+          <span class="bc-badge">GYSIO's Specialty</span>
+          <span class="bc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+          </span>
+          <h3>Creatives &amp; Entertainers</h3>
+          <p>Structure for irregular income — residuals, brand deals, and everything in between. Actors, musicians, visual artists, on-camera talent: this is the business we know best.</p>
+          <span class="bc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+        </a>
+
+        <a href="film-industry.html" class="bento-card">
+          <span class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8l3-5h3l-3 5M9 8l3-5h3l-3 5M15 8l3-5h3l-3 5M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/></svg></span>
+          <h3>Film Industry</h3>
+          <p>Production accounting, loan-outs, and tax incentives — handled like a pro.</p>
+          <span class="bc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+        </a>
+
+        <a href="authors.html" class="bento-card">
+          <span class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6c-1.5-1-4-2-8-2v14c4 0 6.5 1 8 2 1.5-1 4-2 8-2V4c-4 0-6.5 1-8 2z"/><path d="M12 6v14"/></svg></span>
+          <h3>Authors &amp; Writers</h3>
+          <p>Book advances, royalties, and publishing income, finally organized.</p>
+          <span class="bc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+        </a>
+
+        <a href="startups.html" class="bento-card">
+          <span class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c2.5 2.5 4 6 4 10 0 2-1 4-4 6-3-2-4-4-4-6 0-4 1.5-7.5 4-10z"/><circle cx="12" cy="10" r="1.6"/><path d="M8 16l-3 5M16 16l3 5"/></svg></span>
+          <h3>Start-Ups</h3>
+          <p>Get investor-ready books before you ever pitch.</p>
+          <span class="bc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+        </a>
+
+        <a href="small-business.html" class="bento-card">
+          <span class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l1-5h16l1 5M4 9v10h16V9M4 9a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0"/></svg></span>
+          <h3>Small Business Owners</h3>
+          <p>Know what you're actually making — and keep more of it.</p>
+          <span class="bc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+        </a>
+
+        <a href="nonprofit.html" class="bento-card">
+          <span class="bc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9C.5 8 2.5 4 6.5 4 9 4 11 5.5 12 7c1-1.5 3-3 5.5-3 4 0 6 4 4 8-2.5 4.5-9.5 9-9.5 9z"/></svg></span>
+          <h3>Non-Profit Organizations</h3>
+          <p>Fund accounting and reporting your board and donors trust.</p>
+          <span class="bc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="logo-lockup logo-chip" style="margin-bottom:14px;">
+            <img src="assets/gysio-logo-gold.svg" alt="GYSIO Business &amp; Bookkeeping" class="logo-img">
+          </a>
+          <p class="footer-contact">
+            2888 Loker Ave East, Suite 110, #164<br>
+            Carlsbad, CA 92010<br>
+            442-204-1395<br>
+            <a href="mailto:info@gysio.org">info@gysio.org</a><br>
+            <a href="https://gysio.org" target="_blank" rel="noopener">gysio.org</a>
+          </p>
+          <p class="credential-line">GYSIO Business &amp; Bookkeeping, Inc. — CTEC-Registered Tax Preparers.</p>
+          <div class="footer-badge">
+            <img src="assets/ctec-crtp-logo.png" alt="CTEC - California Tax Education Council Registered Tax Preparer">
+          </div>
+        </div>
+        <div>
+          <h5>Industries</h5>
+          <ul class="footer-links">
+            <li><a href="entertainment.html">Creatives &amp; Entertainers</a></li>
+            <li><a href="film-industry.html">Film Industry</a></li>
+            <li><a href="authors.html">Authors &amp; Writers</a></li>
+            <li><a href="startups.html">Start-Ups</a></li>
+            <li><a href="small-business.html">Small Business</a></li>
+            <li><a href="nonprofit.html">Non-Profit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Get Started</h5>
+          <a href="https://www.getyostuffinorder.org/gysio-client-application" target="_blank" rel="noopener" class="btn btn-gold" style="margin-top:2px;">Apply to Work With GYSIO</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GYSIO Business &amp; Bookkeeping, Inc.</span>
+        <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Use</a></span>
+      </div>
+    </div>
+  </footer>
+</div>
